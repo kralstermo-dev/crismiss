@@ -1,0 +1,71 @@
+#title {
+    font-family: "Mountains of Christmas", serif;
+    font-weight: 900;
+    font-size: 68px;
+    margin-bottom: 16px;
+}
+
+body {
+    background: #0A0A2E;
+    background: radial-gradient(circle, rgba(10, 10, 46, 1) 0%, rgb(2, 2, 117) 50%, rgba(10, 10, 46, 1) 100%);
+    color: white;
+    text-align: center;
+    font-family: "Mountains of Christmas", serif;
+    font-weight: 400;
+    font-size: 18px;
+    padding: 12px;
+    min-height: 100vh;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+ 
+#treeImage {
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+}
+
+#tree.placing {
+    outline: 3px dashed gold;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+}
+
+#hangButton {
+    background: rgb(175, 149, 0);
+    color: inherit;
+    border-radius: 5px;
+    width: 150px;
+    height: 40px;
+}
+
+.gift {
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+}
+ 
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+ 
+#tree.placing .gift {
+    pointer-events: none;
+}
