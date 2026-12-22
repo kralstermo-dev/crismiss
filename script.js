@@ -27,8 +27,18 @@ const readGift = document.getElementById("readGift");
 const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
- 
- 
+const drawCanvas = document.getElementById("drawCanvas");
+const clearCanvas = document.getElementById("clearCanvas");
+const readDrawing = document.getElementById("readDrawing");
+const ctx = drawCanvas.getContext("2d");
+
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+ctx.strokeStyle = "#111111";
+
+let drawing = false;
+let hasDrawn = false;
+
 let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
@@ -47,7 +57,14 @@ function showGift(gift) {
         readMessage.textContent = gift.message;
         readName.textContent = "from " + gift.name;
         readBox.showModal();
+        if (gift.drawing) {
+            readDrawing.src = gift.drawing;
+            readDrawing.hidden = false;
+        } else {
+            readDrawing.hidden = true;
+        }
     });
+    
  
     tree.appendChild(image);
  
@@ -95,14 +112,18 @@ tree.addEventListener("click", function (event) {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     const picture = form.querySelector("input[name='gift']:checked").value;
- 
+
     notebook.push({
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
         picture: picture,
+        drawing: hasDrawn ? drawCanvas.toDataURL("image/png") : "",
         x: tapX,
         y: tapY
     });
+
+    ctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    hasDrawn = false;
  
     messageInput.value = "";
     writeBox.close();
@@ -115,4 +136,36 @@ formCancel.addEventListener("click", function () {
  
 closeButton.addEventListener("click", function () {
     readBox.close();
+});
+
+function getPos(e) {
+    const rect = drawCanvas.getBoundingClientRect();
+    return {
+        x: (e.clientX - rect.left) * (drawCanvas.width / rect.width),
+        y: (e.clientY - rect.top) * (drawCanvas.height / rect.height)
+    };
+}
+
+drawCanvas.addEventListener("pointerdown", (e) => {
+    drawing = true;
+    hasDrawn = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+});
+
+drawCanvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+});
+
+window.addEventListener("pointerup", () => {
+    drawing = false;
+});
+
+clearCanvas.addEventListener("click", () => {
+    ctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    hasDrawn = false;
 });

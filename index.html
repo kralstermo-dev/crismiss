@@ -32,6 +32,12 @@
                     <br>
                     <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
                     <br>
+                    <label>Draw Something (optional):</label>
+                    <br>
+                    <canvas id="drawCanvas" width="250" height="160"></canvas>
+                    <br>
+                    <button type="button" id="clearCanvas" class="outline">Clear Drawing</button>
+                    <br>
                     <label for="nameInput">Your Name</label>
                     <br>
                     <input id="nameInput" type="text" maxlength="30" required>
@@ -46,6 +52,7 @@
         <dialog id="readBox">
             <img id="readGift" alt="" width="80">
             <p id="readMessage"></p>
+            <img id="readDrawing" alt="" hidden>
             <p id="readName" class="note"></p>
             <button id="closeButton" class="outline">Close</button>
         </dialog>

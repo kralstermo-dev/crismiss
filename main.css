@@ -138,3 +138,19 @@ dialog {
     background: #ffffff;
     color: #111111;
 }
+
+#drawCanvas {
+    background: #ffffff;
+    border: 3px solid rgb(201, 55, 55);
+    border-radius: 8px;
+    cursor: crosshair;
+    touch-action: none;
+    margin-top: 4px;
+}
+
+#readDrawing {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 8px auto;
+    display: block;
+}
