@@ -10,17 +10,55 @@
         <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
     </head>
     <body>
-        <center>
-            <h1 id="title">Welcome To My Tree! :3</h1>
-            <div id="tree">
-                <img id="treeImage" src="tree.png" alt="christmas tree">
-            </div>
-        </center>
+        <h1 id="title">Welcome To My Tree! :3</h1>
+        <div id="tree">
+            <img id="treeImage" src="tree.png" alt="christmas tree">
+        </div>
+        <p id="hint" hidden>tap the tree where you want your gift!</p>
+
+
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>Send me a message!</h2>
+
+                <p>Pick A Gift:</p>
+                <div id="picker">
+                    <label><input type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="Gift 1"></label>
+                    <label><input type="radio" name="gift" value="gift2.png"><img src="gift2.png" alt="Gift 2"></label>
+                    <label><input type="radio" name="gift" value="gift3.png"><img src="gift3.png" alt="Gift 3"></label>
+                </div>
+                <div>
+                    <label for="messageInput">Your Message</label>
+                    <br>
+                    <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+                    <br>
+                    <label for="nameInput">Your Name</label>
+                    <br>
+                    <input id="nameInput" type="text" maxlength="30" required>
+                </div>
+                <div id="formButtons">
+                    <button type="submit">Hang Gift On The Tree :)</button>
+                    <button type="button" id="formCancel" class="outline">Cancel :O</button>
+                </div>
+                <p id="hint">Everyone Who Visits This Page Can See Your Message!</p>
+            </form>
+        </dialog>
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline">Close</button>
+        </dialog>
+
+
         <button id="hangButton">Leave Me A Gift!</button>
         <button id="cancelButton" class="outline" hidden>Cancel :{</button>
 
         <h1>Send Me A Message!</h1>
         <p id="count">0 Messages!</p>
         
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
     </body>
 </html>
